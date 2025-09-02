@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geo Share PWA</title>
+  <meta name="description" content="Share your location instantly with push notifications">
+  <meta name="theme-color" content="#0074D9">
+  
+  <!-- PWA Meta Tags -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%230074D9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E">
+  
+  <!-- Apple Touch Icon -->
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  
+  <!-- iOS Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Geo Share">
+  
+  <!-- Windows Meta Tags -->
+  <meta name="msapplication-TileColor" content="#0074D9">
+  <meta name="msapplication-TileImage" content="icons/icon-192.png">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <h1>Geo Share</h1>
+        </div>
+        <button id="historyBtn" class="nav-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12,6 12,12 16,14"/>
+          </svg>
+          History
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- User Setup Card -->
+      <div id="setupCard" class="card">
+        <div class="card-header">
+          <h2>Setup Your Profile</h2>
+          <p>Enter your details to start sharing locations</p>
+        </div>
+        <div class="card-content">
+          <div class="input-group">
+            <label for="userName">Your Name</label>
+            <input type="text" id="userName" placeholder="Enter your name" maxlength="100">
+          </div>
+          <div class="input-group">
+            <label for="userEmail">Your Email</label>
+            <input type="email" id="userEmail" placeholder="Enter your email">
+          </div>
+          <button id="setupBtn" class="btn btn-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            Complete Setup
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Action Card -->
+      <div id="actionCard" class="card" style="display: none;">
+        <div class="card-header">
+          <h2>Share Your Location</h2>
+          <p>Send your live location to friends instantly</p>
+        </div>
+        <div class="card-content">
+          <div class="location-display" id="locationDisplay">
+            <div class="location-icon">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <p>Click below to share your current location</p>
+          </div>
+          
+          <div class="receivers-section">
+            <label>Send to:</label>
+            <div class="receivers-list" id="receiversList">
+              <!-- Receivers will be populated here -->
+            </div>
+          </div>
+
+          <button id="shareLocationBtn" class="btn btn-primary btn-large">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+            Share My Location
+          </button>
+        </div>
+      </div>
+
+      <!-- Status Card -->
+      <div id="statusCard" class="card status-card" style="display: none;">
+        <div class="card-content">
+          <div class="status-content">
+            <div class="status-icon">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22,4 12,14.01 9,11.01"/>
+              </svg>
+            </div>
+            <h3>Location Shared!</h3>
+            <p id="statusMessage">Your location has been sent successfully</p>
+            <button id="shareAnotherBtn" class="btn btn-secondary">Share Another Location</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Install Banner -->
+    <div id="installBanner" class="install-banner" style="display: none;">
+      <div class="install-content">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7,10 12,15 17,10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <div>
+          <h4>Install Geo Share</h4>
+          <p>Add to home screen for quick access</p>
+        </div>
+        <button id="installBtn" class="btn btn-small">Install</button>
+        <button id="dismissBanner" class="dismiss-btn">×</button>
+      </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+      <div class="loading-spinner">
+        <div class="spinner"></div>
+        <p>Getting your location...</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
